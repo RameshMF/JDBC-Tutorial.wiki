@@ -1,6 +1,6 @@
 In this article, we will learn how to delete a record from a database table using JDBC Statement interface.
 
-statement.executeUpdate() provides Executes the given SQL statement, which may be an INSERT, UPDATE, or DELETE statement or an SQL statement that returns nothing, such as an SQL DDL statement. 
+Statement interface executeUpdate() method executes the given SQL statement, which may be an INSERT, UPDATE, or DELETE statement or an SQL statement that returns nothing, such as an SQL DDL statement. 
 
 ## Key points
 1. From JDBC 4.0, we don't need to include 'Class.forName()' in our code, to load JDBC driver. JDBC 4.0 drivers that are found in your classpath are automatically loaded.
@@ -21,53 +21,49 @@ From JDBC 4.0, we don't need to include 'Class.forName()' in our code, to load J
 
 Any JDBC 4.0 drivers that are found in your classpath are automatically loaded. (However, you must manually load any drivers prior to JDBC 4.0 with the method Class.forName.)
 
-## JDBC PreparedStatement Select Records Example
-Here we have a users table in a database and we will query a list of users from database table by id.
+## JDBC Statement Delete a Record Example
+Here we have a users table in a database and we will delete a record with following JDBC program.
 ```java
-package com.javaguides.jdbc.preparestatement.examples;
+package com.javaguides.jdbc.statement.examples;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
- * Select PreparedStatement JDBC Example
- * 
+ * Delete Statement JDBC Example
  * @author Ramesh Fadatare
  *
  */
-public class SelectPStatementExample {
-    private static final String QUERY = "select id,name,email,country,password from Users where id =?";
+public class DeleteStatementExample {
 
-    public static void main(String[] args) {
+    private static final String DELETE_USERS_SQL = "delete from users where id = 3;";
 
-        // using try-with-resources to avoid closing resources (boiler plate code)
+    public static void main(String[] argv) throws SQLException {
+        DeleteStatementExample deleteStatementExample = new DeleteStatementExample();
+        deleteStatementExample.deleteRecord();
+    }
+
+    public void deleteRecord() throws SQLException {
+        System.out.println(DELETE_USERS_SQL);
 
         // Step 1: Establishing a Connection
         try (Connection connection = DriverManager
             .getConnection("jdbc:mysql://localhost:3306/mysql_database?useSSL=false", "root", "root");
 
             // Step 2:Create a statement using connection object
-            PreparedStatement preparedStatement = connection.prepareStatement(QUERY);) {
-            preparedStatement.setInt(1, 1);
-            System.out.println(preparedStatement);
-            // Step 3: Execute the query or update query
-            ResultSet rs = preparedStatement.executeQuery();
+            Statement statement = connection.createStatement();) {
 
-            // Step 4: Process the ResultSet object.
-            while (rs.next()) {
-                int id = rs.getInt("id");
-                String name = rs.getString("name");
-                String email = rs.getString("email");
-                String country = rs.getString("country");
-                String password = rs.getString("password");
-                System.out.println(id + "," + name + "," + email + "," + country + "," + password);
-            }
+            // Step 3: Execute the query or update query
+            int result = statement.executeUpdate(DELETE_USERS_SQL);
+            System.out.println("Number of records affected :: " + result);
         } catch (SQLException e) {
+
+            // print SQL exception information
             printSQLException(e);
         }
+
         // Step 4: try-with-resource statement will auto close the connection.
     }
 
@@ -90,5 +86,6 @@ public class SelectPStatementExample {
 ```
 Output:
 ```
-1,Ram,tony@gmail.com,US,secret
+delete from users where id = 3;
+Number of records affected :: 1
 ```
