@@ -25,6 +25,12 @@ try (Connection connection = DriverManager
 	printSQLException(e);
 }
 ```
+
+## Technologies used
+* JDK - 1.8 or later
+* MySQL - 5.7.12
+* IDE - Eclipse Neon
+
 ## Steps to process insert SQL statement with JDBC
 
 1. Establishing a connection.
