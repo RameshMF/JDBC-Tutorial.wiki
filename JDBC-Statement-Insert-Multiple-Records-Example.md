@@ -29,7 +29,7 @@ Connection conn = DriverManager.getConnection(Urldatabase,Username,Password);
 ```
 Any JDBC 4.0 drivers that are found in your classpath are automatically loaded. (However, you must manually load any drivers prior to JDBC 4.0 with the method Class.forName.)
 
-## JDBC Statement Insert a Record Example
+## JDBC Statement Insert Multiple Records Example
 Below example insert single record in database table.
 ```java
 package com.javaguides.jdbc.statement.examples;
