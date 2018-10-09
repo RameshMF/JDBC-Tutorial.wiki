@@ -4,9 +4,9 @@ Using the JDBC API, we can access virtually any data source, from relational dat
 
 JDBC helps you to write Java applications that manage these three programming activities:
 
-Connect to a data source, like a database
-Send queries and update statements to the database
-Retrieve and process the results received from the database in answer to your query
+1. Connect to a data source, like a database
+1. Send queries and update statements to the database
+1. Retrieve and process the results received from the database in answer to your query
 The JDBC API is comprised of two packages:
 
 * java.sql
