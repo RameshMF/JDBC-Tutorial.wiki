@@ -8,7 +8,8 @@ We need to pass below SQL script to Statement.executeUpdate() method for executi
 ```java
 private static final String INSERT_MULTIPLE_USERS_SQL = "INSERT INTO Users "
 + "VALUES (3, 'Pramod', 'pramod@gmail.com', 'India', '123'),"
-+ "(4, 'Deepa', 'deepa@gmail.com', 'India', '123')," + "(5, 'Tom', 'top@gmail.com', 'India', '123');"
++ "(4, 'Deepa', 'deepa@gmail.com', 'India', '123'),"
++ "(5, 'Tom', 'top@gmail.com', 'India', '123');"
 ```
 ## Technologies used
 1. JDK - 1.8 or later
@@ -62,7 +63,8 @@ public class InsertStatementExample {
             Statement statement = connection.createStatement();) {
 
             // Step 3: Execute the query or update query
-            statement.executeUpdate(INSERT_MULTIPLE_USERS_SQL);
+            int result = statement.executeUpdate(INSERT_MULTIPLE_USERS_SQL);
+            System.out.println("No. of records affected : " + result);
         } catch (SQLException e) {
 
             // print SQL exception information
@@ -89,5 +91,13 @@ public class InsertStatementExample {
     }
 }
 ```
-
+Output:
+```
+No. of records affected : 3
+```
+Note that Statement.executeUpdate() method returns either (1) the row count for SQL Data Manipulation Language (DML) statements or (2) 0 for SQL statements that return nothing.
+```java
+int result = statement.executeUpdate(INSERT_MULTIPLE_USERS_SQL);
+System.out.println("No. of records affected : " + result);
+```
 
