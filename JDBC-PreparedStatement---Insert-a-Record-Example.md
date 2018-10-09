@@ -27,9 +27,10 @@ try (Connection connection = DriverManager
 ```
 
 ## Technologies used
-* JDK - 1.8 or later
-* MySQL - 5.7.12
-* IDE - Eclipse Neon
+1. JDK - 1.8 or later
+1. MySQL - 5.7.12
+1. IDE - Eclipse Neon
+1. JDBC API - 4.2
 
 ## Steps to process insert SQL statement with JDBC
 
