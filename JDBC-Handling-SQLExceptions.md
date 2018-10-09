@@ -107,13 +107,14 @@ throws SQLException {
 ```
 The most common warning is a DataTruncation warning, a subclass of SQLWarning. All DataTruncation objects have a SQLState of 01004, indicating that there was a problem with reading or writing data. DataTruncation methods let you find out in which column or parameter data was truncated, whether the truncation was on a read or write operation, how many bytes should have been transferred, and how many bytes were actually transferred.
 
-Categorized SQLExceptions
+## Categorized SQLExceptions
 Your JDBC driver might throw a subclass of SQLException that corresponds to a common SQLState or a common error state that is not associated with a specific SQLState class value. This enables you to write more portable error-handling code. These exceptions are subclasses of one of the following classes:
 
-## SQLNonTransientException
+* SQLNonTransientException
 * SQLTransientException
 * SQLRecoverableException
-* See the latest Javadoc of the java.sql package or the documentation of your JDBC driver for more information about these subclasses.
+
+See the latest Javadoc of the java.sql package or the documentation of your JDBC driver for more information about these subclasses.
 
 ## Other Subclasses of SQLException
 The following subclasses of SQLException can also be thrown:
