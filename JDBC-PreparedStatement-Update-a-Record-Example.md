@@ -10,6 +10,11 @@ PreparedStatement pstmt = con.prepareStatement("UPDATE EMPLOYEES SET SALARY = ? 
 pstmt.setBigDecimal(1, 153833.00)
 pstmt.setInt(2, 110592)
 ```
+## Technologies used
+* JDK - 1.8 or later
+* MySQL - 5.7.12
+* IDE - Eclipse Neon
+
 ## Steps to process Update SQL statement with JDBC
 
 1. Establishing a connection.
