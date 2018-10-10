@@ -1,5 +1,7 @@
 The PreparedStatement interface is a subinterface of Statement. It is used to execute a parameterized query.
 
+A SQL statement is precompiled and stored in a PreparedStatement object. This object can then be used to efficiently execute this statement multiple times.
+
 Let's see the simple example of a parameterized query:
 ```sql
 String sql = "insert into users values(?,?,?)";  
