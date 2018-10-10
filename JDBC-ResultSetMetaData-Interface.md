@@ -44,7 +44,7 @@ import java.sql.Statement;
  * @author Ramesh Fadatare
  *
  */
-public class DatabaseMetaDataExample {
+public class ResuleSetMetaDataExample {
     private static final String QUERY = "select id,name,email,country,password from Users";
 
     public static void main(String[] args) {
