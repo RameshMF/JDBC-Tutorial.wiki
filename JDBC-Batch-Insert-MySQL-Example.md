@@ -7,6 +7,7 @@ There are two ways to execute batch inserts:
 
 1. Using a Statement
 1. Using a PreparedStatement
+
 This article explains both ways.
 
 ## Technologies used
@@ -15,10 +16,10 @@ This article explains both ways.
 * IDE - Eclipse Neon
 * JDBC API - 4.2
 ## Steps to process insert SQL statement with JDBC
-Establishing a connection.
-Create a statement.
-Execute the query.
-Using try-with-resources Statements to Automatically Close JDBC Resources
+1. Establishing a connection.
+1. Create a statement.
+1. Execute the query.
+1. Using try-with-resources Statements to Automatically Close JDBC Resources
 
 From JDBC 4.0, we don't need to include 'Class.forName()' in our code, to load JDBC driver. When the method 'getConnection' is called, the 'DriverManager' will automatically load the suitable driver among the JDBC drivers that were loaded at initialization and those loaded explicitly using the same class loader as the current application.
 
