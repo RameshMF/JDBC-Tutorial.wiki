@@ -127,3 +127,32 @@ com.mysql.fabric.jdbc.FabricMySQLDriver@135fbaa4
 com.mysql.jdbc.Driver@45ee12a7
 com.mysql.jdbc.Driver@330bedb4
 ```
+### void java.sql.DriverManager.setLoginTimeout(int seconds)
+Sets the maximum time in seconds that a driver will wait while attempting to connect to a database once the driver has been identified.
+```java
+package com.javaguides.jdbc.statement.examples.packages;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DriverManagerExamples {
+    public static void main(String[] args) throws SQLException {
+
+        DriverManager.setLoginTimeout(10); //to set login timeout  
+        try (Connection connection = DriverManager
+            .getConnection("jdbc:mysql://localhost:3306/mysql_database?useSSL=false", "root", "root")) {
+            System.out.println("Connection created");
+            //to get login timeout  
+            System.out.println("your login timeout is = " + DriverManager.getLoginTimeout());
+        }
+        System.out.println("Connection auto closed");
+    }
+}
+```
+Output:
+```
+Connection created
+your login timeout is = 10
+Connection auto closed
+```
