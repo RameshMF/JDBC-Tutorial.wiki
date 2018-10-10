@@ -168,6 +168,6 @@ Output:
 Read more about this example on JDBC Statement Select Records Example
 
 Check ou below examples related Statement Interface:
->> JDBC Statement Delete a Record Example
->> JDBC Statement Insert Multiple Records Example
->> JDBC Statement Update Record Example
+* JDBC Statement Delete a Record Example
+* JDBC Statement Insert Multiple Records Example
+* JDBC Statement Update Record Example
