@@ -1,4 +1,4 @@
-In this article, we will discuss how to add a list of value dynamically to IN clause using JDBC PreparedStatement.
+In this article, we will discuss how to add a list of values dynamically to IN clause using JDBC PreparedStatement.
 
 Consider we have a users table in a database and we have few records in database users table. 
 Let's create a list of user ids and dynamically create a SQL statement using StringBuilder.
@@ -63,7 +63,7 @@ public class JDBCPreparedStatementDynamic {
                 Integer id = (Integer) iterator.next();
                 preparedStatement.setInt(parameterIndex++, id);
             }
-
+            System.out.println(preparedStatement);
             rs = preparedStatement.executeQuery();
             while (rs.next()) {
                 System.out.println("User ID=" + rs.getInt("id") + ", Name=" + rs.getString("name"));
@@ -95,6 +95,7 @@ public class JDBCPreparedStatementDynamic {
 Output:
 ```
 Query=select id, name from users where id in ( ?, ?, ?, ?)
+com.mysql.jdbc.JDBC42PreparedStatement@579bb367: select id, name from users where id in ( 1, 2, 3, 4)
 User ID=1, Name=A
 User ID=2, Name=Pramod
 User ID=3, Name=A
