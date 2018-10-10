@@ -32,6 +32,8 @@ try (Connection connection = DriverManager
 	printSQLException(e);
 }
 ```
+## Retrieve column names from java.sql.ResultSet
+
 Here is the complete program to retrieve column names from java.sql.ResultSet:
 ```java
 package com.javaguides.jdbc.databasemetadata;
