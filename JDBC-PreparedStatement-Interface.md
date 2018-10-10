@@ -190,4 +190,27 @@ Output:
 ```
 1,Ram,tony@gmail.com,US,secret
 ```
+
+### Reusing a PreparedStatement
+Once a PreparedStatement is prepared, it can be reused after execution. You reuse a PreparedStatement by setting new values for the parameters and then execute it again. Here is a simple example:
+```java
+String sql = "update people set firstname=? , lastname=? where id=?";
+
+PreparedStatement preparedStatement =
+        connection.prepareStatement(sql);
+
+preparedStatement.setString(1, "Gary");
+preparedStatement.setString(2, "Larson");
+preparedStatement.setLong  (3, 123);
+
+int rowsAffected = preparedStatement.executeUpdate();
+
+preparedStatement.setString(1, "Stan");
+preparedStatement.setString(2, "Lee");
+preparedStatement.setLong  (3, 456);
+
+int rowsAffected = preparedStatement.executeUpdate();
+```
+This works for executing queries too, using the executeQuery() method, which returns a ResultSet.
+
 Read more examples on 
