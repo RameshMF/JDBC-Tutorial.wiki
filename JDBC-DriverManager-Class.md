@@ -95,3 +95,35 @@ statement.execute(createTableSQL);
 } catch (SQLException e) {a
 }
 ```
+### Enumeration<Driver> java.sql.DriverManager.getDrivers()
+
+Retrieves an Enumeration with all of the currently loaded JDBC drivers to which the current caller has access. 
+```java
+package com.javaguides.jdbc.statement.examples.packages;
+
+import java.sql.Driver;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Enumeration;
+
+public class DriverManagerExamples {
+    public static void main(String[] args) throws SQLException {
+        Driver driver = new com.mysql.jdbc.Driver();
+        DriverManager.registerDriver(driver);
+        System.out.println("Driver successfully registered !");
+
+        Enumeration < Driver > iterator = DriverManager.getDrivers();
+        while (iterator.hasMoreElements()) {
+            Driver driver2 = (Driver) iterator.nextElement();
+            System.out.println(driver2);
+        }
+    }
+}
+```
+Output:
+```
+Driver successfully registered !
+com.mysql.fabric.jdbc.FabricMySQLDriver@135fbaa4
+com.mysql.jdbc.Driver@45ee12a7
+com.mysql.jdbc.Driver@330bedb4
+```
