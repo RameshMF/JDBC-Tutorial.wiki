@@ -223,3 +223,10 @@ Output:
 ```
 [1, 1, 1, 1]
 ```
+The Connection.commit method makes the batch of updates to the Users table permanent. This method needs to be called explicitly because the auto-commit mode for this connection was disabled previously.
+
+The following line enables auto-commit mode for the current Connection object.
+```
+connection.setAutoCommit(true);
+```
+Now each statement in the example will automatically be committed after it is executed, and it no longer needs to invoke the method commit.
