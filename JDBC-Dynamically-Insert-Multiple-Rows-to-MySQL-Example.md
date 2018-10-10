@@ -25,7 +25,7 @@ connection.setAutoCommit(true);
 * IDE - Eclipse Neon
 * JDBC API - 4.2
 
-Steps to process insert SQL statement with JDBC
+## Steps to process insert Batch SQL statements with JDBC
 1. Establishing a connection with the MySQL database
 1. Create a statement using a connection object
 1. Iterate over Users object and dynamically insert as a batch.
