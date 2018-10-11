@@ -1,4 +1,4 @@
-Java Database Connectivity or JDBC API provides industry-standard and database-independent connectivity between the java applications and relational database servers(relational databases,spreadsheets and flat files). Just like java programs that we can “write once and run everywhere”.
+Java Database Connectivity or JDBC API provides industry-standard and database-independent connectivity between the java applications and relational database servers(relational databases,spreadsheets and flat files). 
 
 Using the JDBC API, we can access virtually any data source, from relational databases to spreadsheets and flat files. JDBC technology also provides a common base on which tools and alternate interfaces can be built.
 
@@ -7,6 +7,7 @@ JDBC helps you to write Java applications that manage these three programming ac
 1. Connect to a data source, like a database
 1. Send queries and update statements to the database
 1. Retrieve and process the results received from the database in answer to your query
+
 The JDBC API is comprised of two packages:
 
 * java.sql
@@ -14,13 +15,13 @@ The JDBC API is comprised of two packages:
 
 We automatically get both packages when you download the Java Platform Standard Edition (Java SE) 8.
 
-JDBC API consists of two parts – first part is the JDBC API to be used by the application programmers. Second part is the low-level API to connect to database server(JDBC Driver). 
+JDBC API consists of two parts – the first part is the JDBC API to be used by the application programmers. The second part is the low-level API to connect to a database server(JDBC Driver). 
 
 1. First part of JDBC API is part of standard java packages in java.sql package.
 We use java.sql package API for accessing and processing data stored in a data source (usually a relational database) using the JavaTM programming language.
 
-2. For second part is JDBC driver(there are four different types of JDBC drivers)
-A JDBC driver is a set of Java classes that implement the JDBC interfaces, targeting a specific database. The JDBC interfaces comes with standard Java, but the implementation of these interfaces is specific to the database you need to connect to. Such an implementation is called a JDBC driver.
+2. For the second part is the JDBC driver(there are four different types of JDBC drivers)
+A JDBC driver is a set of Java classes that implement the JDBC interfaces, targeting a specific database. The JDBC interfaces come with standard Java, but the implementation of these interfaces is specific to the database you need to connect to. Such an implementation is called a JDBC driver.
 
 ## JDBC Driver Types
 To use the JDBC API with a particular database management system(MySQL, Oracle etc), we need a JDBC technology-based driver to mediate between JDBC technology and the database (oracle.jdbc.driver.OracleDriver). Depending on various factors, a driver might be written purely in the Java programming language or in a mixture of the Java programming language and Java Native Interface (JNI) native methods.
@@ -63,5 +64,25 @@ Installing a JDBC driver generally consists of copying the driver to your comput
 
 Java DB is Oracle's supported distribution of the open source Apache Derby database. Its ease of use, standards compliance, full feature set, and small footprint make it the ideal database for Java developers. Java DB is written in the Java programming language, providing "write once, run anywhere" portability. It can be embedded in Java applications, requiring zero administration by the developer or user. It can also be used in client server mode. Java DB is fully transactional and provides a standard SQL interface as well as a JDBC 4.1 compliant driver. Java DB is included in the JDK
 
-Read more on  https://www.oracle.com/technetwork/java/javase/tech/index-jsp-136101.html
+## java.sql and javax.sql Features Introduced in the JDBC 4.2 API
+* Added JDBCType enum and SQLType interface
+* Support for REF CURSORS in CallableStatement
+* DatabaseMetaData methods to return maximum Logical LOB size and if Ref Cursors are supported
+* Added support for large update counts
+## java.sql and javax.sql Features Introduced in the JDBC 4.1 API
+* Allow Connection, ResultSet and Statement objects to be used with the try-with-resources statement
+* Supported added to CallableStatement and ResultSet to specify the Java type to convert to via the getObject method
+* DatabaseMetaData methods to return PseudoColumns and if a generated key is always returned
+* Added support to Connection to specify a database schema, abort and timeout a physical connection.
+* Added support to close a Statement object when its dependent objects have been closed
+* Support for obtaining the parent logger for a Driver, DataSource, ConnectionPoolDataSource and XADataSource
+## java.sql and javax.sql Features Introduced in the JDBC 4.0 API
+* auto java.sql.Driver discovery -- no longer need to load a java.sql.Driver class via Class.forName
+* National Character Set support added
+* Support added for the SQL:2003 XML data type
+* SQLException enhancements -- Added support for cause chaining; New SQLExceptions added for common SQLState class value codes
+* Enhanced Blob/Clob functionality -- Support provided to create and free a Blob/Clob instance as well as additional methods added to improve accessibility
+* Support added for accessing a SQL ROWID
+* Support added to allow a JDBC application to access an instance of a JDBC resource that has been wrapped by a vendor, usually in an application server or connection pooling environment.
+* Availability to be notified when a PreparedStatement that is associated with a PooledConnection has been closed or the driver determines is invalid
 
