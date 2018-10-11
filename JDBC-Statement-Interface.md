@@ -93,7 +93,7 @@ public class CreateStatementExample {
 ```
 Read more detail about this example on JDBC Statement Create a Table Example
 
-## JDBC Statement Select Records Example
+### JDBC Statement Select Records Example
 In this example, we will use executeQuery() method to select records from a database table using JDBC Statement interface.
 ```java
 package com.javaguides.jdbc.statement.examples;
