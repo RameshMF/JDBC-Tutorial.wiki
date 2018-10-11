@@ -19,7 +19,7 @@ A Connection object's database is able to provide information describing its tab
 ## Connection interface Examples
 Let's demonstrate a few important Connection interface methods with examples.
 
-## Connect to Database and Create a Table Example
+### Connect to Database and Create a Table Example
 In below example, we have used Connection.createStatement() method to create Statement object.
 ```java
 Statement statement = connection.createStatement()
