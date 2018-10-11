@@ -10,13 +10,13 @@ diagram here
 
 ## CallableStatement interface Examples
 
-## Technologies used
+### Technologies used
 1. JDK - 1.8 or later
 1. MySQL - 5.7.12
 1. IDE - Eclipse Neon
 1. JDBC API - 4.2
 
-## Steps to process stored procedure SQL statement with JDBC
+### Steps to process stored procedure SQL statement with JDBC
 
 1. Establishing a connection.
 2. Create a CallableStatement from a connection object.
@@ -25,7 +25,7 @@ diagram here
 
 From JDBC 4.0, we don't need to include 'Class.forName()' in our code, to load JDBC driver. JDBC 4.0 drivers that are found in your classpath are automatically loaded.
 
-## CallableStatement with Single ResultSet Example
+### CallableStatement with Single ResultSet Example
 Consider the following MySQL stored procedure.
 ```sql
 DELIMITER $$
@@ -80,7 +80,7 @@ ID = 4, NAME = B, Email = b@gmail.com, Country = India, Password = 123
 ID = 5, NAME = C, Email = c@gmail.com, Country = India, Password = 123
 ID = 6, NAME = D, Email = d@gmail.com, Country = India, Password = 123
 ```
-## CallableStatement with Multiple ResultSet example
+### CallableStatement with Multiple ResultSet example
 Consider the following MySQL stored procedure having multiple select statements.
 ```sql
 DELIMITER $$
